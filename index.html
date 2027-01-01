@@ -1,0 +1,561 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wedding card preferences</title>
+<meta name="claude:search" content="A Hindi form for choosing a wedding invitation card: the language (Urdu, Hindi, both, or English with Urdu), the design style and the card type, plus the sender's name and an optional WhatsApp number. A review step shows the choices and sends them as a ready-written WhatsApp message, or copies them. Styled like a printed invitation card in teal and brass. Also known as a wedding card questionnaire, invitation card order form or card preference survey.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+  /* Layout: one invitation-style sheet with a fine brass keyline, set on a pale ground.
+     Centered header, left-aligned questions as tappable option rows, and a second step
+     that swaps in place to review the answers and send them on WhatsApp. */
+  :root {
+    --bg: #eaf0f1;
+    --surface: #ffffff;
+    --ink: #14212a;
+    --muted: #4f616b;
+    --line: #d0dbdf;
+    --edge: #7c929c;
+    --accent: #0d5c63;
+    --accent-ink: #ffffff;
+    --accent-soft: #e0eff0;
+    --brass: #876718;
+    --keyline: #c9a95a;
+    --danger: #b3261e;
+    --shadow: rgba(13, 60, 70, 0.3);
+    --font-text: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+    --font-urdu: "Noto Naskh Arabic", "Segoe UI", Tahoma, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1317;
+      --surface: #141f25;
+      --ink: #e6eef1;
+      --muted: #9db1ba;
+      --line: #2a3b43;
+      --edge: #5f7882;
+      --accent: #5cc4cd;
+      --accent-ink: #062a2e;
+      --accent-soft: #12303a;
+      --brass: #d8b562;
+      --keyline: #8a7234;
+      --danger: #ff8a80;
+      --shadow: rgba(0, 0, 0, 0.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1317;
+    --surface: #141f25;
+    --ink: #e6eef1;
+    --muted: #9db1ba;
+    --line: #2a3b43;
+    --edge: #5f7882;
+    --accent: #5cc4cd;
+    --accent-ink: #062a2e;
+    --accent-soft: #12303a;
+    --brass: #d8b562;
+    --keyline: #8a7234;
+    --danger: #ff8a80;
+    --shadow: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .nb { white-space: nowrap; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    padding-block: 1.25rem 3rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .page { max-width: 34rem; margin-inline: auto; }
+
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: clamp(1.5rem, 6vw, 2.4rem) clamp(1.3rem, 5.5vw, 2rem);
+    box-shadow: 0 18px 36px -24px var(--shadow);
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--keyline);
+    border-radius: 6px;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .head { display: grid; justify-items: center; gap: 0.65rem; margin-bottom: 1.9rem; text-align: center; }
+  .studio {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.65rem, 7vw, 2.15rem);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .lede { margin: 0; max-width: 30rem; color: var(--muted); text-wrap: pretty; }
+
+  .stack { display: grid; gap: 1.9rem; min-width: 0; }
+  .block { display: grid; gap: 1rem; min-width: 0; }
+  .block-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.45;
+  }
+  .block-title:focus { outline: none; }
+  .step {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--brass);
+  }
+
+  .field { display: grid; gap: 0.4rem; min-width: 0; }
+  .field label { font-weight: 600; }
+  .opt-tag { font-weight: 400; color: var(--muted); }
+  .input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1.5px solid var(--edge);
+    border-radius: 10px;
+  }
+  .input::placeholder { color: var(--muted); opacity: 0.8; }
+  .input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+  textarea.input { min-height: 6.5rem; resize: vertical; }
+  .hint { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+  .err { margin: 0; font-size: 0.92rem; font-weight: 500; line-height: 1.5; color: var(--danger); }
+
+  .q { display: grid; gap: 0.75rem; min-width: 0; }
+  .q + .q { margin-top: 0.5rem; }
+  .q-label { margin: 0; display: flex; align-items: baseline; gap: 0.7rem; font-weight: 600; line-height: 1.5; }
+  .q.is-invalid .q-label { color: var(--danger); }
+  .q-num { flex: none; min-width: 1rem; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--brass); }
+  .opts { display: grid; gap: 0.6rem; }
+  .opt { position: relative; display: block; }
+  .opt input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .box {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.25rem;
+    padding: 0.7rem 1rem;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.12s, background-color 0.12s;
+  }
+  .mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 1.5px solid var(--edge);
+    border-radius: 50%;
+  }
+  .mark::after {
+    content: "";
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(0);
+    transition: transform 0.12s;
+  }
+  .txt { min-width: 0; overflow-wrap: anywhere; }
+  .ur { font-family: var(--font-urdu); font-size: 1.15em; line-height: 1; }
+  .opt input:checked + .box { border-color: var(--accent); background: var(--accent-soft); }
+  .opt input:checked + .box .mark { border-color: var(--accent); }
+  .opt input:checked + .box .mark::after { transform: scale(1); }
+  .opt input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) {
+    .opt:hover .box { border-color: var(--accent); }
+  }
+
+  .actions { display: grid; gap: 0.75rem; min-width: 0; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.12s, border-color 0.12s, color 0.12s, opacity 0.12s;
+  }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn-primary { color: var(--accent-ink); background: var(--accent); }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-secondary { color: var(--accent); border-color: var(--accent); }
+  .btn-secondary:hover { background: var(--accent-soft); }
+  .btn-ghost {
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+
+  .summary { margin: 0; display: grid; }
+  .srow {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 32%) minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .srow:last-child { border-bottom: 1px solid var(--line); }
+  .srow dt { font-size: 0.92rem; color: var(--muted); }
+  .srow dd { margin: 0; font-weight: 500; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 26rem) {
+    .srow { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .status { margin: 0; min-height: 1.5em; font-size: 0.92rem; font-weight: 500; color: var(--accent); }
+  .fine { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<main class="page" lang="hi">
+  <div class="sheet">
+    <header class="head">
+      <p class="studio">Design With AI Studio</p>
+      <h1>अपने <span class="nb">Wedding Card</span> की पसंद बताइए</h1>
+      <p class="lede">नीचे के सवालों के जवाब चुनिए, फिर WhatsApp पर भेज दीजिए। हम उसी के हिसाब से आपका कार्ड तैयार करेंगे।</p>
+    </header>
+
+    <form id="card-form" class="stack" novalidate>
+      <p class="step">चरण 1 / 2 · अपनी पसंद चुनिए</p>
+
+      <section class="block" aria-labelledby="t-you">
+        <h2 class="block-title" id="t-you">आपकी जानकारी</h2>
+        <div class="field">
+          <label for="f-name">आपका नाम</label>
+          <input class="input" id="f-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="पूरा नाम" aria-describedby="err-name">
+          <p class="err" id="err-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">WhatsApp नंबर <span class="opt-tag">(वैकल्पिक)</span></label>
+          <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10 अंकों का नंबर" aria-describedby="err-phone">
+          <p class="err" id="err-phone" hidden></p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="t-pick">
+        <h2 class="block-title" id="t-pick">आपकी पसंद</h2>
+
+        <div class="q" id="q-lang">
+          <p class="q-label" id="ql-lang"><span class="q-num" aria-hidden="true">1</span><span>कार्ड किस भाषा में चाहिए?</span></p>
+          <div class="opts" role="radiogroup" aria-labelledby="ql-lang" aria-describedby="err-lang">
+            <label class="opt" for="lang-1"><input type="radio" id="lang-1" name="lang" value="उर्दू (اردو)"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">उर्दू (<bdi class="ur" lang="ur" dir="rtl">اردو</bdi>)</span></span></label>
+            <label class="opt" for="lang-2"><input type="radio" id="lang-2" name="lang" value="हिंदी"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">हिंदी</span></span></label>
+            <label class="opt" for="lang-3"><input type="radio" id="lang-3" name="lang" value="उर्दू + हिंदी"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">उर्दू + हिंदी</span></span></label>
+            <label class="opt" for="lang-4"><input type="radio" id="lang-4" name="lang" value="English + Urdu"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">English + Urdu</span></span></label>
+          </div>
+          <p class="err" id="err-lang" hidden></p>
+        </div>
+
+        <div class="q" id="q-design">
+          <p class="q-label" id="ql-design"><span class="q-num" aria-hidden="true">2</span><span>डिज़ाइन कैसा चाहिए?</span></p>
+          <div class="opts" role="radiogroup" aria-labelledby="ql-design" aria-describedby="err-design">
+            <label class="opt" for="design-1"><input type="radio" id="design-1" name="design" value="Royal Islamic (Green + Gold)"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">Royal Islamic (Green + Gold)</span></span></label>
+            <label class="opt" for="design-2"><input type="radio" id="design-2" name="design" value="Traditional Mughal Style"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">Traditional Mughal Style</span></span></label>
+            <label class="opt" for="design-3"><input type="radio" id="design-3" name="design" value="Modern Premium Style"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">Modern Premium Style</span></span></label>
+            <label class="opt" for="design-4"><input type="radio" id="design-4" name="design" value="Floral Luxury Style"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">Floral Luxury Style</span></span></label>
+          </div>
+          <p class="err" id="err-design" hidden></p>
+        </div>
+
+        <div class="q" id="q-type">
+          <p class="q-label" id="ql-type"><span class="q-num" aria-hidden="true">3</span><span>कार्ड का प्रकार?</span></p>
+          <div class="opts" role="radiogroup" aria-labelledby="ql-type" aria-describedby="err-type">
+            <label class="opt" for="type-1"><input type="radio" id="type-1" name="type" value="दो पन्नों वाला Folded Card"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">दो पन्नों वाला Folded Card</span></span></label>
+            <label class="opt" for="type-2"><input type="radio" id="type-2" name="type" value="Single Page Card"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">Single Page Card</span></span></label>
+            <label class="opt" for="type-3"><input type="radio" id="type-3" name="type" value="Multi-page Wedding Invitation"><span class="box"><span class="mark" aria-hidden="true"></span><span class="txt">Multi-page Wedding Invitation</span></span></label>
+          </div>
+          <p class="err" id="err-type" hidden></p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="t-more">
+        <h2 class="block-title" id="t-more">कुछ और बताना चाहें? <span class="opt-tag" style="font-family: var(--font-text); font-size: 0.95rem;">(वैकल्पिक)</span></h2>
+        <div class="field">
+          <label class="hint" for="f-note" style="font-weight: 400;">जैसे पसंदीदा रंग, कार्ड पर लिखे जाने वाले नाम, तारीख़ या कोई ख़ास पसंद।</label>
+          <textarea class="input" id="f-note" name="note" maxlength="400" rows="4"></textarea>
+        </div>
+      </section>
+
+      <div class="actions">
+        <p class="err" id="form-error" role="alert" hidden>कुछ जवाब अधूरे हैं। ऊपर के सवाल पूरे कीजिए।</p>
+        <button class="btn btn-primary" type="submit">आगे बढ़ें</button>
+      </div>
+    </form>
+
+    <section id="review" class="stack" hidden aria-labelledby="t-review">
+      <p class="step">चरण 2 / 2 · WhatsApp पर भेजिए</p>
+      <h2 class="block-title" id="t-review" tabindex="-1">आपका जवाब तैयार है</h2>
+      <p class="lede" style="max-width: none;">इसे हम तक पहुँचाने के लिए नीचे का बटन दबाइए। WhatsApp खुलेगा और संदेश पहले से लिखा होगा, आपको बस Send दबाना है।</p>
+
+      <dl class="summary" id="summary"></dl>
+
+      <div class="actions">
+        <a class="btn btn-primary" id="wa-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp पर भेजें</a>
+        <button class="btn btn-secondary" id="copy-btn" type="button">संदेश कॉपी करें</button>
+        <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+        <textarea class="input" id="copy-box" readonly hidden rows="7" aria-label="कॉपी करने के लिए संदेश"></textarea>
+      </div>
+
+      <p class="fine">Send दबाने के बाद ही आपका जवाब हम तक पहुँचता है। WhatsApp न खुले तो संदेश कॉपी करके <span class="nb">+91 76450 01927</span> पर भेज दीजिए।</p>
+
+      <div class="links">
+        <button class="btn btn-ghost" id="edit-btn" type="button">जवाब बदलें</button>
+        <button class="btn btn-ghost" id="again-btn" type="button">नया जवाब भरें</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  // Digits with country code, for example 919876543210. While it is empty,
+  // the person sending the answers picks the chat inside WhatsApp.
+  const STUDIO_WHATSAPP = "917645001927";
+
+  const $ = (id) => document.getElementById(id);
+  const form = $("card-form");
+  const review = $("review");
+  const nameEl = $("f-name");
+  const phoneEl = $("f-phone");
+  const noteEl = $("f-note");
+  const formError = $("form-error");
+  const summary = $("summary");
+  const waLink = $("wa-link");
+  const copyBtn = $("copy-btn");
+  const copyBox = $("copy-box");
+  const copyStatus = $("copy-status");
+  const reviewTitle = $("t-review");
+  const CHOICES = ["lang", "design", "type"];
+  let message = "";
+
+  function cleanPhone(raw) {
+    const text = String(raw || "").trim();
+    let digits = text.replace(/\D/g, "");
+    if (!digits) return { ok: true, display: "" };
+    if (text.startsWith("+") && digits.length >= 8 && digits.length <= 15 && !(digits.length === 12 && digits.startsWith("91"))) {
+      return { ok: true, display: "+" + digits };
+    }
+    if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+    else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+    if (digits.length === 10 && /^[6-9]/.test(digits)) {
+      return { ok: true, display: digits.slice(0, 5) + " " + digits.slice(5) };
+    }
+    return { ok: false, display: "" };
+  }
+
+  function showError(id, text) {
+    const el = $(id);
+    if (text) el.textContent = text;
+    el.hidden = false;
+  }
+  function hideError(id) {
+    $(id).hidden = true;
+  }
+  function clearErrors() {
+    for (const el of [nameEl, phoneEl]) el.removeAttribute("aria-invalid");
+    for (const id of ["err-name", "err-phone", "err-lang", "err-design", "err-type", "form-error"]) hideError(id);
+    for (const q of document.querySelectorAll(".q")) q.classList.remove("is-invalid");
+  }
+
+  function validate() {
+    clearErrors();
+    const out = { ok: true, first: null, data: {} };
+    const fail = (control, errId, text) => {
+      showError(errId, text);
+      if (!out.first) out.first = control;
+      out.ok = false;
+    };
+
+    const name = nameEl.value.trim().replace(/\s+/g, " ");
+    if (!name) {
+      nameEl.setAttribute("aria-invalid", "true");
+      fail(nameEl, "err-name", "कृपया अपना नाम लिखिए।");
+    }
+
+    const phone = cleanPhone(phoneEl.value);
+    if (!phone.ok) {
+      phoneEl.setAttribute("aria-invalid", "true");
+      fail(phoneEl, "err-phone", "सही नंबर लिखिए, जैसे 98765 43210।");
+    }
+
+    for (const key of CHOICES) {
+      const picked = form.querySelector('input[name="' + key + '"]:checked');
+      if (picked) {
+        out.data[key] = picked.value;
+      } else {
+        $("q-" + key).classList.add("is-invalid");
+        fail(form.querySelector('input[name="' + key + '"]'), "err-" + key, "कृपया एक विकल्प चुनिए।");
+      }
+    }
+
+    out.data.name = name;
+    out.data.phoneDisplay = phone.display;
+    out.data.note = noteEl.value.trim();
+    return out;
+  }
+
+  function buildMessage(d) {
+    const lines = ["*Wedding Card – मेरी पसंद*", "", "नाम: " + d.name];
+    if (d.phoneDisplay) lines.push("WhatsApp नंबर: " + d.phoneDisplay);
+    lines.push("भाषा: " + d.lang, "डिज़ाइन: " + d.design, "कार्ड का प्रकार: " + d.type);
+    if (d.note) lines.push("", "और जानकारी: " + d.note);
+    return lines.join("\n");
+  }
+
+  function addRow(label, value) {
+    const row = document.createElement("div");
+    row.className = "srow";
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = value;
+    row.append(dt, dd);
+    summary.append(row);
+  }
+
+  function showReview(d) {
+    summary.replaceChildren();
+    addRow("नाम", d.name);
+    if (d.phoneDisplay) addRow("WhatsApp नंबर", d.phoneDisplay);
+    addRow("भाषा", d.lang);
+    addRow("डिज़ाइन", d.design);
+    addRow("कार्ड का प्रकार", d.type);
+    if (d.note) addRow("और जानकारी", d.note);
+
+    message = buildMessage(d);
+    waLink.href = "https://wa.me/" + STUDIO_WHATSAPP + "?text=" + encodeURIComponent(message);
+    copyStatus.textContent = "";
+    copyBox.hidden = true;
+
+    form.hidden = true;
+    review.hidden = false;
+    window.scrollTo(0, 0);
+    reviewTitle.focus({ preventScroll: true });
+  }
+
+  function showForm() {
+    review.hidden = true;
+    form.hidden = false;
+    window.scrollTo(0, 0);
+    nameEl.focus({ preventScroll: true });
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const result = validate();
+    if (!result.ok) {
+      showError("form-error");
+      result.first.focus({ preventScroll: true });
+      result.first.scrollIntoView({ block: "center" });
+      return;
+    }
+    showReview(result.data);
+  });
+
+  nameEl.addEventListener("input", () => {
+    nameEl.removeAttribute("aria-invalid");
+    hideError("err-name");
+  });
+  phoneEl.addEventListener("input", () => {
+    phoneEl.removeAttribute("aria-invalid");
+    hideError("err-phone");
+  });
+  form.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target && target.type === "radio") {
+      hideError("err-" + target.name);
+      const q = target.closest(".q");
+      if (q) q.classList.remove("is-invalid");
+    }
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    copyStatus.textContent = "";
+    const done = "संदेश कॉपी हो गया। अब इसे WhatsApp में पेस्ट करके भेज दीजिए।";
+    try {
+      await navigator.clipboard.writeText(message);
+      copyBox.hidden = true;
+      copyStatus.textContent = done;
+    } catch (_) {
+      copyBox.hidden = false;
+      copyBox.value = message;
+      copyBox.focus();
+      copyBox.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+      copyStatus.textContent = copied ? done : "संदेश चुन लिया गया है। इसे कॉपी करके हमें भेज दीजिए।";
+    }
+  });
+
+  $("edit-btn").addEventListener("click", showForm);
+  $("again-btn").addEventListener("click", () => {
+    form.reset();
+    clearErrors();
+    showForm();
+  });
+})();
+</script>
+
+</body></html>
